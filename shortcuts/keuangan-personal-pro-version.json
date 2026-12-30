@@ -1,0 +1,27 @@
+{
+  "product": "Keuangan Personal PRO - Apple Shortcuts (RobbaTech)",
+  "tier": "PRO",
+  "release_stage": "launched",
+  "latest_version": "1",
+  "released_at": "2026-12-30",
+  "install_url": "https://robbanin-id.github.io/notion-icons/shortcuts/",
+  "upgrade_url": "https://robbatech-id.notion.site/keuanganpersonalv1ultimate",
+  "variants": {
+    "apple_intelligence": {
+      "name": "Keuangan Personal v1 [PRO] | RobbaTech - Apple Intelligence",
+      "install_url": "https://www.icloud.com/shortcuts/GANTI_DENGAN_LINK_ICLOUD_PRO_AI",
+      "requires": "iPhone 15 Pro / seri 16-17+ / iPad & Mac chip M (Apple Intelligence)"
+    },
+    "non_apple_intelligence": {
+      "name": "Keuangan Personal v1 [PRO] | RobbaTech - Non Apple Intelligence",
+      "install_url": "https://www.icloud.com/shortcuts/GANTI_DENGAN_LINK_ICLOUD_PRO_NON_AI",
+      "requires": "Semua iPhone (iPhone 11-15 biasa / iOS lama) & Mac via API Key Gemini/OpenAI/OpenRouter"
+    }
+  },
+  "recommended_models": {
+    "gemini": "gemini-2.5-flash-lite",
+    "openai": "gpt-4.1-mini",
+    "openrouter": "google/gemini-2.5-flash-lite"
+  },
+  "release_notes": "Rilis Perdana Keuangan Personal v1 [PRO] (v1):\n• Cakupan deteksi penuh 56 Akun/Dompet termasuk Bank Saqu, Krom Bank, Danamon, Bank Mega, BPD, Kartu Kredit, dan fallback deterministik PayLater\n• Relasi [DB] Total (Rangkuman) instan 0 detik pada seluruh transaksi manual, foto struk, dan biaya admin\n• Universal Receipt Logic Engine v3.0 (7 Gerbang Anti-Halusinasi) + Memori Auto-Learn 4 Lapis lintas perangkat iCloud\n• Sinkronisasi cepat (hemat 2 panggilan API) dan panduan setup 2 menit untuk iPhone, iPad, dan Mac"
+}

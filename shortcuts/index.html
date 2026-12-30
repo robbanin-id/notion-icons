@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Shortcuts Keuangan Personal v1 [PRO] | RobbaTech</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --card: #f7f7f5;
+      --border: #e5e5e2;
+      --text: #1f1f1d;
+      --muted: #666660;
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --badge-bg: #dcfce7;
+      --badge-text: #166534;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #191919;
+        --card: #222222;
+        --border: #333333;
+        --text: #f3f3f1;
+        --muted: #a3a39e;
+        --accent: #22c55e;
+        --accent-hover: #16a34a;
+        --badge-bg: #14532d;
+        --badge-text: #bbf7d0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 16px 48px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 24px; line-height: 1.25; margin: 0 0 8px; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+    .grid { display: grid; gap: 14px; margin-bottom: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card h2 { font-size: 16px; margin: 0 0 6px; }
+    .card p { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn.disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 20px;
+    }
+    ul { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+    li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge" id="ver-badge">RobbaTech | Keuangan Personal v1 [PRO] · Rilis v1</span>
+    <h1>Pembaruan Apple Shortcuts [PRO]</h1>
+    <p class="sub">Pilih varian sesuai perangkatmu. Jika kamu memasang pembaruan di atas versi lama, pilih <strong>Replace</strong> agar Token Notion dan memori Auto-Learn milikmu tetap aman.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Varian Apple Intelligence (Rp0, Tanpa API Key)</h2>
+        <p>Untuk iPhone 15 Pro, seri 16/17+, serta iPad atau Mac chip M yang Apple Intelligence-nya sudah aktif.</p>
+        <a class="btn" id="btn-ai" href="https://robbatech-id.notion.site/keuanganpersonalv1pro">Pasang Varian Apple Intelligence</a>
+      </section>
+
+      <section class="card">
+        <h2>2. Varian Non-Apple Intelligence (Universal)</h2>
+        <p>Untuk iPhone 11 sampai 15 biasa, iOS lama, atau pengguna API Key gratis Gemini, OpenAI, maupun OpenRouter.</p>
+        <a class="btn" id="btn-non-ai" href="https://robbatech-id.notion.site/keuanganpersonalv1pro">Pasang Varian Non-Apple Intelligence</a>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Punya Perangkat Campuran?</h2>
+      <p style="margin-bottom:0;">Kamu bebas memasang <strong>keduanya</strong>. Data konfigurasi tersinkron otomatis lewat iCloud Drive pribadimu, jadi kamu bisa memakai Non-AI di iPhone lama dan Apple Intelligence di Mac.</p>
+    </section>
+
+    <section class="note">
+      <strong>Catatan Rilis Terbaru:</strong>
+      <ul id="notes-list">
+        <li>Cakupan deteksi penuh 56 Akun/Dompet, Kartu Kredit, dan fallback deterministik PayLater.</li>
+        <li>Relasi [DB] Total (Rangkuman) instan 0 detik pada transaksi manual, foto struk, dan biaya admin.</li>
+        <li>Universal Receipt Logic Engine v3.0 (7 Gerbang Anti-Halusinasi) dan Memori Auto-Learn 4 Lapis.</li>
+      </ul>
+      <p style="margin-top:14px;">Butuh info produk atau upgrade? Kunjungi <a href="https://robbatech-id.notion.site/keuanganpersonalv1pro" style="color:var(--accent);">Halaman Resmi Keuangan Personal v1 [PRO]</a>.</p>
+    </section>
+  </main>
+
+  <script>
+    fetch('./keuangan-personal-pro-version.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) {
+        if (!m) return;
+        var badge = document.getElementById('ver-badge');
+        if (badge && m.latest_version) {
+          badge.textContent = 'RobbaTech | Keuangan Personal v1 [PRO] · Versi v' + m.latest_version + ' (' + (m.released_at || '') + ')';
+        }
+        var aiUrl = m.variants && m.variants.apple_intelligence && m.variants.apple_intelligence.install_url;
+        var nonAiUrl = m.variants && m.variants.non_apple_intelligence && m.variants.non_apple_intelligence.install_url;
+        var btnAi = document.getElementById('btn-ai');
+        var btnNonAi = document.getElementById('btn-non-ai');
+        if (aiUrl && aiUrl.indexOf('GANTI_DENGAN') === -1) {
+          btnAi.href = aiUrl;
+        } else {
+          btnAi.textContent = 'Unduh via Portal Pembeli PRO (Tautan iCloud Segera Aktif)';
+        }
+        if (nonAiUrl && nonAiUrl.indexOf('GANTI_DENGAN') === -1) {
+          btnNonAi.href = nonAiUrl;
+        } else {
+          btnNonAi.textContent = 'Unduh via Portal Pembeli PRO (Tautan iCloud Segera Aktif)';
+        }
+        if (m.release_notes) {
+          var ul = document.getElementById('notes-list');
+          var lines = m.release_notes.split('\n').filter(function (l) { return l.trim().startsWith('•'); });
+          if (lines.length) {
+            ul.innerHTML = lines.map(function (l) {
+              return '<li>' + l.replace(/^•\s*/, '').replace(/</g, '&lt;') + '</li>';
+            }).join('');
+          }
+        }
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
