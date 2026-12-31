@@ -9,12 +9,12 @@
   "variants": {
     "apple_intelligence": {
       "name": "Keuangan Personal v1 [PRO] | RobbaTech - Apple Intelligence",
-      "install_url": "https://www.icloud.com/shortcuts/GANTI_DENGAN_LINK_ICLOUD_PRO_AI",
+      "install_url": "https://www.icloud.com/shortcuts/d815b48769064f36b612ad424e8a6502",
       "requires": "iPhone 15 Pro / seri 16-17+ / iPad & Mac chip M (Apple Intelligence)"
     },
     "non_apple_intelligence": {
       "name": "Keuangan Personal v1 [PRO] | RobbaTech - Non Apple Intelligence",
-      "install_url": "https://www.icloud.com/shortcuts/GANTI_DENGAN_LINK_ICLOUD_PRO_NON_AI",
+      "install_url": "https://www.icloud.com/shortcuts/c9a76499702e46789da7fc24c918d522",
       "requires": "Semua iPhone (iPhone 11-15 biasa / iOS lama) & Mac via API Key Gemini/OpenAI/OpenRouter"
     }
   },
